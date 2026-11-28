@@ -5,7 +5,7 @@ Thanks for your interest in contributing! This guide covers everything you need 
 ## Prerequisites
 
 - **Node.js** ≥ 24
-- **pnpm** ≥ 10 (the project uses pnpm workspaces)
+- **pnpm** ≥ 11 (the project uses pnpm workspaces; all pnpm settings live in `pnpm-workspace.yaml`)
 
 ## Project Structure
 
@@ -14,7 +14,7 @@ This repository is a **pnpm workspace** with two packages:
 ```bash
 markuxt/
 ├── package.json              # @markuxt/markuxt — the framework (Nuxt layer)
-├── pnpm-workspace.yaml       # Declares . and demo as workspace members
+├── pnpm-workspace.yaml       # Workspace members (. and demo) + all pnpm settings
 ├── nuxt.config.ts            # Layer config: modules, hooks, Vite settings
 ├── src/                      # Framework source (components, pages, styles, …)
 └── demo/                     # markuxt-portal — live demo & test site
