@@ -127,6 +127,12 @@ watch(
 <style scoped>
 .prog-img {
   position: relative;
+  /* Own stacking context, so the placeholder/img z-indexes below stay INTERNAL
+     to this wrapper. Otherwise they escape into the consumer's stacking
+     context: the <img> (z-index:1) painted over MemberCard's stretched link
+     (z-index:1, but earlier in tree order — so the photo wasn't clickable) and
+     over the member profile header's action buttons (z-index:auto). */
+  isolation: isolate;
   /* PASSIVE by default: shrink-wraps the image (inline-block, natural size,
      responsive). The component imposes NO box/fit — consumers opt in via `mode`
      (fill/fluid) or override via :deep. Keeping the base low-specificity
