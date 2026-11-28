@@ -132,14 +132,17 @@ export function mergeLocaleVariants<T extends Record<string, any> & { locale?: s
   if (!variants || variants.length === 0) return null
 
   if (variants.length === 1) {
-    const single = { ...variants[0], _path: stripLocaleSuffix(variants[0]._path || '') } as T
-    return single
+    const only = variants[0]
+    if (only) {
+      return { ...only, _path: stripLocaleSuffix(only._path || '') } as T
+    }
   }
 
   const order = priorityOrder(variants, target, defaultLocale, localeOrder)
 
   // Body provider = highest-priority variant with a non-empty body.
   const bodyProvider = order.find(v => (v as any).body?.children?.length) || order[0]
+  if (!bodyProvider) return null
 
   // Start from the body provider (correct _id for ContentRenderer + relative
   // asset resolution, plus the body AST), then overlay user fields from LOWEST

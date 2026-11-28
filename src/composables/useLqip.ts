@@ -50,7 +50,7 @@ function normalizeSrc(src: string): string {
   let s = src
   const base = (useRuntimeConfig().app as { baseURL?: string }).baseURL
   if (base && base !== '/' && s.startsWith(base)) s = s.slice(base.length)
-  s = s.split('?')[0].split('#')[0]
+  s = s.split('?')[0]?.split('#')[0] ?? ''
   if (!s.startsWith('/')) s = '/' + s
   return s
 }

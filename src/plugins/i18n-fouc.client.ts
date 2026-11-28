@@ -19,7 +19,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   const urlParams = new URLSearchParams(document.location.search)
   const langParam = urlParams.get('lang') || ''
   const cookieMatch = document.cookie.match(/(?:^|; )i18n_locale=([^;]+)/)
-  const cookieLocale = cookieMatch ? decodeURIComponent(cookieMatch[1]) : ''
+  const cookieLocale = cookieMatch ? decodeURIComponent(cookieMatch[1] ?? '') : ''
 
   // --- URL helper: sync ?lang= ---
   // Uses window.history.replaceState (confirmed to work on static hosting)

@@ -4,7 +4,7 @@ Thanks for your interest in contributing! This guide covers everything you need 
 
 ## Prerequisites
 
-- **Node.js** ≥ 24
+- **Node.js** ≥ 24.15 (Nuxt 4.7's minimum on the 24 line; its full range is `^22.22.3 || ^24.15.0 || >=26`)
 - **pnpm** ≥ 11 (the project uses pnpm workspaces; all pnpm settings live in `pnpm-workspace.yaml`)
 
 ## Project Structure

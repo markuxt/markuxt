@@ -50,11 +50,8 @@ export default defineNuxtConfig({
     },
   },
 
-  // Register src/public/ as a static asset directory so that synced content
-  // assets (/_markuxt/*) are served correctly even though srcDir is '.'.
-  nitro: {
-    publicAssets: [{ dir: resolve(process.cwd(), 'src', 'public') }],
-  },
+  // Static assets: the markuxt layer sets dir.public to src/public, so the
+  // synced content assets (/_markuxt/*) are served with nothing to declare here.
 
   // Runtime app config (markuxt theme options)
   // Field contract: see node_modules/@markuxt/markuxt/app.config.d.ts

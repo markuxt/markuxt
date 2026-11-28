@@ -4,7 +4,7 @@ date: 2026-06-12
 tags:
   - announcement
   - release
-description: Meet Markuxt, a Markdown-first academic portal framework powered by Nuxt 3.
+description: Meet Markuxt, a Markdown-first academic portal framework powered by Nuxt 4.
 image: /images/logo.png
 ---
 
@@ -24,7 +24,7 @@ Markuxt provides a complete theme layer — layouts, pages, components, content 
 - **LaTeX & Mermaid** — Math rendering via KaTeX and first-class diagram support
 - **Theme presets** — Seaside, Forest, Sunset, and Slate palettes with CSS custom properties
 - **Responsive design** — Looks great on every device
-- **Nuxt 3 powered** — Deploys anywhere: Vercel, Netlify, Cloudflare Pages, or your own server
+- **Nuxt 4 powered** — Deploys anywhere: Vercel, Netlify, Cloudflare Pages, or your own server
 
 ### Get Started
 

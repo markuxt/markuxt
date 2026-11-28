@@ -33,8 +33,9 @@ definePageMeta({
       // key is needed here, never the translated label.
       const appConfig = useAppConfig() as { markuxt?: { members?: { categories?: Array<{ key: string }> } } }
       const categories = appConfig?.markuxt?.members?.categories ?? []
-      if (categories.length > 0) {
-        return navigateTo(`/members/${categories[0].key}`, { redirectCode: 302 })
+      const first = categories[0]
+      if (first) {
+        return navigateTo(`/members/${first.key}`, { redirectCode: 302 })
       }
     },
   ],

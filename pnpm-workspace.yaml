@@ -18,10 +18,6 @@ allowBuilds:
   sharp: true
   vue-demi: true
 
-peerDependencyRules:
-  allowedVersions:
-    '@nuxt/schema': '^4.4.5'
-
 # Bump the deprecated glob 10.x (security-deprecated) that archiver-utils pulls
 # in, to the non-deprecated glob 13. Scoped to that one edge so we don't disturb
 # the unrelated ancient glob 1.x–4.x copies elsewhere in the tree. archiver-utils

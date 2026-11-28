@@ -75,10 +75,7 @@ const publicationsByYear = computed(() => {
   const grouped: Record<number, Publication[]> = {}
 
   for (const pub of processedPublications.value) {
-    if (!grouped[pub.year]) {
-      grouped[pub.year] = []
-    }
-    grouped[pub.year].push(pub)
+    (grouped[pub.year] ??= []).push(pub)
   }
 
   return Object.entries(grouped)
