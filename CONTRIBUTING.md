@@ -41,6 +41,9 @@ This runs `pnpm --filter ./demo dev`, which starts the demo site (typically at `
 
 - `pnpm dev` — Start the demo site (recommended for everyday development)
 - `pnpm dev:self` — Start the framework itself as a standalone Nuxt app (rarely needed)
+- `pnpm generate` / `pnpm build` — Build the demo site (static output lands in `demo/.output/public`)
+
+The repo root is where the layer lives, so a build tool that runs `nuxt generate` there directly (instead of `pnpm generate`) would produce a site of raw i18n keys — the layer has no site config, content or translations of its own. `nuxt.config.ts` refuses such a build with an error. `edgeone.json` pins the install command, build command and output directory for EdgeOne Pages, whose Nuxt preset otherwise builds the repo root as if it were the site.
 
 ## Development Workflow
 

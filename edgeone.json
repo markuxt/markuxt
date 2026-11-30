@@ -1,0 +1,5 @@
+{
+  "buildCommand": "pnpm --filter ./demo generate",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "outputDirectory": "demo/.output/public"
+}

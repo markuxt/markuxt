@@ -22,8 +22,8 @@
   "scripts": {
     "dev": "pnpm --filter ./demo dev",
     "dev:self": "nuxt dev",
-    "build": "nuxt build",
-    "generate": "nuxt generate",
+    "build": "pnpm --filter ./demo build",
+    "generate": "pnpm --filter ./demo generate",
     "pack:local": "pnpm pack --pack-destination /tmp/markuxt-dist",
     "postinstall": "nuxt prepare"
   },
