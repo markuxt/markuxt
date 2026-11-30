@@ -76,5 +76,26 @@ jobs:
           # Manual runs: the chosen environment, or the branch rule for "auto".
           EDGEONE_ENV: ${{ github.event_name == 'workflow_dispatch' && inputs.environment != 'auto' && inputs.environment || (github.ref == 'refs/heads/main' && 'production' || 'preview') }}
           DEBUG: ${{ github.event_name == 'workflow_dispatch' && inputs.debug && '1' || '' }}
+        shell: bash
         # edgeone@1: `edgeone pages` is the v1 command name; v2 may rename it.
-        run: npx edgeone@1 pages deploy demo/.output/public -n "$EDGEONE_PROJECT_NAME" -t "$EDGEONE_API_TOKEN" -e "$EDGEONE_ENV"
+        # The CLI creates a missing project itself, but EdgeOne rejects a
+        # preview deployment for a project without a production deployment
+        # ("Please create a production deployment first"). Only then create one
+        # with a production deploy and retry, so a failed preview deploy never
+        # overwrites production.
+        run: |
+          deploy() { npx edgeone@1 pages deploy demo/.output/public -n "$EDGEONE_PROJECT_NAME" -t "$EDGEONE_API_TOKEN" -e "$1"; }
+          log="$(mktemp)"
+          set +e
+          deploy "$EDGEONE_ENV" 2>&1 | tee "$log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" -eq 0 ]; then
+            exit 0
+          fi
+          if ! grep -q "create a production deployment first" "$log"; then
+            exit "$status"
+          fi
+          echo "No production deployment yet — creating one, then retrying."
+          deploy production
+          deploy "$EDGEONE_ENV"
