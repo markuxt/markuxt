@@ -97,6 +97,17 @@ export default defineNuxtConfig({
   // Source directory
   srcDir: 'src/',
 
+  // Nuxt 4 resolves `server/`, `public/`, `modules/` and `shared/` from the
+  // project ROOT instead of srcDir (Nuxt 3 used <srcDir>/<dir>). This layer
+  // keeps them under src/, so both are pinned here — without it the build
+  // still succeeds but src/server (nitro plugins: locale variants, github /
+  // link cards) and src/public (default logo) are silently dropped.
+  // These are app-level settings, so they carry over to the consuming site:
+  // its src/public (where synced content assets land) becomes its public dir,
+  // and a site that adds a root-level server/ must set `serverDir` itself.
+  serverDir: 'src/server',
+  dir: { public: 'src/public' },
+
   // Nuxt Content module + i18n.
   // The local markuxt-i18n-locales module auto-detects locales from the
   // consumer's src/i18n/*.json and registers them via i18n:registerModule, so
@@ -125,7 +136,9 @@ export default defineNuxtConfig({
   //   2. Via env var:                     MARKUXT_DEFAULT_LOCALE=zh
   //   3. Falls back to 'en' if neither is set.
   i18n: {
-    defaultLocale: process.env.MARKUXT_DEFAULT_LOCALE || 'en',
+    // The generated i18n types narrow this to the site's literal locale codes,
+    // which a generic layer cannot know up front — hence the cast.
+    defaultLocale: (process.env.MARKUXT_DEFAULT_LOCALE || 'en') as never,
     strategy: 'no_prefix',
     detectBrowserLanguage: {
       useCookie: true,
@@ -152,6 +165,22 @@ export default defineNuxtConfig({
       // <ProgressiveImage> / useLqip()). Runs after sync so content
       // images (copied above) are included.
       await generateLqipManifest(rootDir);
+    },
+
+    // Nuxt 4.7.0 still passes Vite 7's `css.devSourcemap` (off for the client,
+    // on for the server), which Vite 8 renamed to `dev.sourcemap.css` and
+    // flags as deprecated on every build. Forward the value under the new
+    // key and drop the old one; a no-op once Nuxt stops setting it.
+    'vite:extendConfig': (config) => {
+      const cssDevSourcemap = config.css?.devSourcemap;
+      if (cssDevSourcemap === undefined) return;
+
+      if (config.css) config.css.devSourcemap = undefined;
+      if (cssDevSourcemap) {
+        const previous = config.dev?.sourcemap;
+        const js = previous === false ? { js: false } : { js: true, ...(typeof previous === 'object' ? previous : {}) };
+        Object.assign(config, { dev: { ...config.dev, sourcemap: { ...js, css: true } } });
+      }
     },
   },
 
@@ -266,6 +295,13 @@ export default defineNuxtConfig({
   vite: {
     optimizeDeps: {
       include: ['@nuxt/content', 'mermaid'],
+    },
+    build: {
+      // Mermaid's lazily loaded diagram chunk is ~580 KB (only fetched on
+      // pages with a ```mermaid block), so Vite's default 500 kB limit warns
+      // on every build. Manual code splitting is not an option: splitting that
+      // chunk breaks Mermaid at runtime ("h is not a function").
+      chunkSizeWarningLimit: 600,
     },
   },
 });

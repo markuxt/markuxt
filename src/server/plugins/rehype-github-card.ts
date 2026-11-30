@@ -228,42 +228,44 @@ export default defineNitroPlugin((nitroApp) => {
     collectGithubCards(file.body, githubCards)
     if (!githubCards.length) return
 
-    // Fetch metadata for every card in parallel.
-    const results = await Promise.allSettled(
-      githubCards.map(async ({ node }) => {
-        const repo = node.props!.repo as string
+    // Fetch metadata for every card in parallel (fallback metadata on failure).
+    const repos = [...new Set(githubCards.map(({ node }) => node.props!.repo as string))]
+    const metadata = new Map<string, GithubCardMetadata>()
+    await Promise.all(
+      repos.map(async (repo) => {
         try {
-          return await fetchGithubMetadata(repo)
+          metadata.set(repo, await fetchGithubMetadata(repo))
         } catch (error) {
           console.warn(`[GITHUB-CARD] Failed to fetch metadata for ${repo}:`, error)
-          return createFallbackMetadata(repo)
+          metadata.set(repo, createFallbackMetadata(repo))
         }
       }),
     )
 
-    // Apply replacements grouped by parent. Within each parent we splice in
-    // descending index order so earlier indices stay valid.
-    //
-    // MDC parses `::github{repo="..."}` as a *container* block component, so
-    // any markdown written after it (until the component's closing fence)
-    // becomes children of the github node. We must re-insert those absorbed
-    // children as siblings after the card, otherwise the trailing content
-    // would vanish when the node is replaced.
-    const groups = new Map<ContentNode, { index: number; card: ContentNode; absorbed: ContentNode[] }[]>()
-    results.forEach((res, i) => {
-      if (res.status !== 'fulfilled') return
-      const { node, index, parent } = githubCards[i]
-      const absorbed = node.children && node.children.length > 0 ? node.children : []
-      const arr = groups.get(parent) ?? []
-      arr.push({ index, card: createGithubCardNode(res.value), absorbed })
-      groups.set(parent, arr)
-    })
-
-    for (const [parent, arr] of groups) {
-      arr.sort((a, b) => b.index - a.index)
-      for (const { index, card, absorbed } of arr) {
-        parent.children!.splice(index, 1, card, ...absorbed)
+    // Replace deepest-first, IN PLACE. MDC parses consecutive `::github`
+    // container blocks NESTED (each block absorbs what follows as children),
+    // so a github node's parent may itself be a github node whose slot in the
+    // document is about to move. Mutating each parent's children array
+    // bottom-up keeps every replacement attached to the live tree — the old
+    // group-by-parent splice replaced inner cards inside parents that had
+    // already been detached, silently dropping them.
+    const replaceCards = (node: ContentNode): void => {
+      if (!node.children) return
+      for (let i = 0; i < node.children.length; i++) {
+        const child = node.children[i]
+        if (!child) continue
+        replaceCards(child) // children first (deepest cards become siblings)
+        if (child?.tag === 'github' && typeof child.props?.repo === 'string' && isValidRepo(child.props.repo)) {
+          const cardMetadata = metadata.get(child.props.repo)
+          if (!cardMetadata) continue
+          // MDC container blocks absorb following markdown as children —
+          // re-insert them as siblings AFTER the card or they would vanish.
+          const absorbed = child.children && child.children.length > 0 ? child.children : []
+          node.children.splice(i, 1, createGithubCardNode(cardMetadata), ...absorbed)
+          i += absorbed.length // already transformed; don't revisit
+        }
       }
     }
+    replaceCards(file.body as ContentNode)
   })
 })

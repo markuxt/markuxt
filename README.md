@@ -5,7 +5,7 @@
   <!-- <h1>Markuxt</h1> -->
 </div>
 
-A Markdown-first academic portal framework for laboratories, research groups, and knowledge communities, powered by [Nuxt 3](https://nuxt.com/).
+A Markdown-first academic portal framework for laboratories, research groups, and knowledge communities, powered by [Nuxt 4](https://nuxt.com/).
 
 Markuxt provides a complete theme layer — layouts, pages, components, content transformers, and i18n — so that consuming sites only need to provide **content** and **configuration**.
 
@@ -197,6 +197,14 @@ Expected content directories under the base:
 | `positions/`    | Open positions (Markdown)       |
 
 Binary assets (images, videos) placed alongside Markdown files are automatically synced to `public/_markuxt/` during build.
+
+## Upgrading from 0.1.x (Nuxt 3)
+
+0.2.0+ runs on Nuxt 4; `@nuxt/content` stays on v2. In the consuming site:
+
+1. Bump `nuxt` to `^4.7.0` and `@markuxt/markuxt` to `^0.2.0`, then reinstall. Do not pin Nuxt 4.6.x: on it, detail pages do not re-merge locale variants after a language switch.
+2. Use Node.js `^22.22.3 || ^24.15.0 || >=26.0.0` (Nuxt 4.7's requirement).
+3. The layer now sets `serverDir` to `src/server` and `dir.public` to `src/public` for the whole app, so `src/public` (site images and the synced `/_markuxt/*`) is served without extra config — a `nitro.publicAssets` entry pointing at it can be removed. A site that adds a root-level `server/` directory must set `serverDir` itself.
 
 ## License
 

@@ -12,3 +12,11 @@ interests:
 [GitHub](https://github.com/hnrobert) 见
 
 或者我的个人站点 [hnrobert.space](https://hnrobert.space) (一百年没更新版)
+
+## Projects
+
+::github{repo="hnrobert/vscode-ethercat-task-editor"}
+
+::github{repo="hnrobert/ros2-systemd-manager"}
+
+在我的 [GitHub](https://github.com/hnrobert) 了解更多 ；）

@@ -85,7 +85,7 @@ const categorizedMembers = computed(() => {
     .map(key => ({
       key,
       name: categoryName(key),
-      members: groups[key]
+      members: groups[key] ?? []
     }))
 })
 </script>

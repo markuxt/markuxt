@@ -21,3 +21,11 @@ Hello 😈
 See you on [GitHub](https://github.com/hnrobert)
 
 Or my personal site [hnrobert.space](https://hnrobert.space) (It's been a hundred years since I last updated it, seems)
+
+## Projects
+
+::github{repo="hnrobert/vscode-ethercat-task-editor"}
+
+::github{repo="hnrobert/ros2-systemd-manager"}
+
+More on [GitHub](https://github.com/hnrobert).

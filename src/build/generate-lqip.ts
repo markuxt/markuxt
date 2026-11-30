@@ -43,7 +43,9 @@ async function pool<T>(items: string[], limit: number, worker: (item: string) =>
   const run = async (): Promise<void> => {
     while (i < items.length) {
       const idx = i++
-      await worker(items[idx])
+      const item = items[idx]
+      if (item === undefined) break
+      await worker(item)
     }
   }
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, run))

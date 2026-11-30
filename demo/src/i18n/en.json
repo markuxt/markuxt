@@ -1,7 +1,7 @@
 {
   "site.title": "Markuxt - Markdown-first Academic Portal Framework",
-  "site.description": "Markuxt is a Markdown-first academic portal framework for labs, research groups, and knowledge communities, powered by Nuxt 3.",
-  "site.keywords": "Markuxt, Nuxt 3, Markdown, Academic Portal, Research Group, i18n, Dark Mode",
+  "site.description": "Markuxt is a Markdown-first academic portal framework for labs, research groups, and knowledge communities, powered by Nuxt 4.",
+  "site.keywords": "Markuxt, Nuxt 4, Markdown, Academic Portal, Research Group, i18n, Dark Mode",
   "site.ogTitle": "Markuxt - Markdown-first Academic Portal Framework",
   "site.ogDescription": "Build your academic portal with Markdown. Features i18n, dark mode, LaTeX, Mermaid, and responsive themes.",
   "site.shortName": "Markuxt",
@@ -21,7 +21,7 @@
 
   "footer.brand": "Markuxt",
   "footer.university": "Academic Portal Framework",
-  "footer.tagline": "A Markdown-first framework for building academic portals, powered by Nuxt 3.",
+  "footer.tagline": "A Markdown-first framework for building academic portals, powered by Nuxt 4.",
   "footer.quickLinks": "Quick Links",
   "footer.contact": "Project",
   "footer.director": "hnrobert",
@@ -33,7 +33,7 @@
 
   "hero.badge": "Open Source",
   "hero.title": "Build Academic Portals with Markdown",
-  "hero.description": "Markuxt provides a complete theme layer for laboratories, research groups, and knowledge communities. Author content in Markdown, customize with configuration, and deploy anywhere powered by Nuxt 3.",
+  "hero.description": "Markuxt provides a complete theme layer for laboratories, research groups, and knowledge communities. Author content in Markdown, customize with configuration, and deploy anywhere powered by Nuxt 4.",
   "hero.meetTeam": "View Showcase",
   "hero.viewResearch": "Explore Features",
   "hero.goToSlide": "Go to slide {n}",

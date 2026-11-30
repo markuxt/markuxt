@@ -1,7 +1,7 @@
 {
   "site.title": "Markuxt - Markdown 驱动的学术门户框架",
-  "site.description": "Markuxt 是一个以 Markdown 为核心的学术门户框架，适用于实验室、研究团队和知识社区，基于 Nuxt 3 构建。",
-  "site.keywords": "Markuxt, Nuxt 3, Markdown, 学术门户, 研究团队, 国际化, 暗色模式",
+  "site.description": "Markuxt 是一个以 Markdown 为核心的学术门户框架，适用于实验室、研究团队和知识社区，基于 Nuxt 4 构建。",
+  "site.keywords": "Markuxt, Nuxt 4, Markdown, 学术门户, 研究团队, 国际化, 暗色模式",
   "site.ogTitle": "Markuxt - Markdown 驱动的学术门户框架",
   "site.ogDescription": "使用 Markdown 构建学术门户。支持国际化、暗色模式、LaTeX、Mermaid 和响应式主题。",
   "site.shortName": "Markuxt",
@@ -21,7 +21,7 @@
 
   "footer.brand": "Markuxt",
   "footer.university": "学术门户框架",
-  "footer.tagline": "基于 Nuxt 3 的 Markdown 驱动学术门户构建框架。",
+  "footer.tagline": "基于 Nuxt 4 的 Markdown 驱动学术门户构建框架。",
   "footer.quickLinks": "快速链接",
   "footer.contact": "项目",
   "footer.director": "hnrobert",
@@ -33,7 +33,7 @@
 
   "hero.badge": "开源项目",
   "hero.title": "用 Markdown 构建学术门户",
-  "hero.description": "Markuxt 为实验室、研究团队和知识社区提供完整的主题层。使用 Markdown 编写内容，通过配置进行定制，基于 Nuxt 3 部署到任何平台。",
+  "hero.description": "Markuxt 为实验室、研究团队和知识社区提供完整的主题层。使用 Markdown 编写内容，通过配置进行定制，基于 Nuxt 4 部署到任何平台。",
   "hero.meetTeam": "查看展示",
   "hero.viewResearch": "探索功能",
   "hero.goToSlide": "跳转到第 {n} 张幻灯片",
@@ -65,7 +65,7 @@
   "members.pageTitle": "贡献者 - Markuxt",
   "members.pageDescription": "认识 Markuxt 项目的贡献者和维护者。",
   "members.orcid": "ORCID 主页",
-  "members.publications": "学术成果",
+  "members.publications": "公开项目",
 
   "publications.authorSep": " 和 ",
   "publications.truncation": "...",

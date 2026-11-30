@@ -22,8 +22,8 @@
   "scripts": {
     "dev": "pnpm --filter ./demo dev",
     "dev:self": "nuxt dev",
-    "build": "nuxt build",
-    "generate": "nuxt generate",
+    "build": "pnpm --filter ./demo build",
+    "generate": "pnpm --filter ./demo generate",
     "pack:local": "pnpm pack --pack-destination /tmp/markuxt-dist",
     "postinstall": "nuxt prepare"
   },
@@ -34,37 +34,16 @@
     "hastscript": "^9.0.1",
     "katex": "0.16.47",
     "mermaid": "11.15.0",
-    "nuxt": "^3.15.1",
+    "nuxt": "^4.7.0",
     "rehype-katex": "7.0.1",
     "remark-math": "6.0.0",
     "sharp": "^0.34.0",
     "unist-util-visit": "^5.1.0"
   },
   "devDependencies": {
-    "@nuxt/kit": "^3.21.7",
+    "@nuxt/kit": "^4.7.0",
     "@types/node": "^25.2.3",
     "typescript": "^5.7.3",
     "vue-tsc": "^3.2.4"
-  },
-  "pnpm": {
-    "peerDependencyRules": {
-      "allowedVersions": {
-        "@nuxt/schema": "^4.4.5"
-      }
-    },
-    "overrides": {
-      "archiver-utils>glob": "^13"
-    },
-    "allowedDeprecatedVersions": {
-      "prebuild-install": "7.1.3",
-      "unplugin-vue-router": "0.19.2"
-    },
-    "onlyBuiltDependencies": [
-      "@parcel/watcher",
-      "better-sqlite3",
-      "esbuild",
-      "sharp",
-      "vue-demi"
-    ]
   }
 }
