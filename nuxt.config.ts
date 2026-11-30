@@ -7,19 +7,6 @@ import { generateLqipManifest } from './src/build/generate-lqip'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
 
-// `nuxt generate` / `nuxt build` run at THIS repo's root build the bare layer:
-// no site config, content or translations, so every page shows raw i18n keys.
-// Build tools land here when they bypass `pnpm generate` (which delegates to
-// the demo) — refuse loudly instead of shipping a placeholder site. Never
-// fires for consuming sites: their working directory is never this package.
-const cliCommand = process.argv.slice(2).find((arg) => !arg.startsWith('-'));
-if (process.cwd() === __dirname && (cliCommand === 'generate' || cliCommand === 'build')) {
-  throw new Error(
-    '[Markuxt] Building the bare layer only yields a placeholder site. ' +
-    'Build the demo instead: `pnpm --filter ./demo generate` (output: demo/.output/public).'
-  );
-}
-
 // Site root directory — content, assets, i18n live here.
 // Override via MARKUXT_ROOT_DIR env var; defaults to 'src/'.
 const ROOT_DIR = process.env.MARKUXT_ROOT_DIR || 'src/'

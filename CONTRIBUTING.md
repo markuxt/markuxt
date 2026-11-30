@@ -43,7 +43,14 @@ This runs `pnpm --filter ./demo dev`, which starts the demo site (typically at `
 - `pnpm dev:self` — Start the framework itself as a standalone Nuxt app (rarely needed)
 - `pnpm generate` / `pnpm build` — Build the demo site (static output lands in `demo/.output/public`)
 
-The repo root is where the layer lives, so a build tool that runs `nuxt generate` there directly (instead of `pnpm generate`) would produce a site of raw i18n keys — the layer has no site config, content or translations of its own. `nuxt.config.ts` refuses such a build with an error. `edgeone.json` pins the install command, build command and output directory for EdgeOne Pages, whose Nuxt preset otherwise builds the repo root as if it were the site.
+## Deployment
+
+The demo is deployed from GitHub Actions, which build it with `pnpm --filter ./demo generate`:
+
+- `deploy.yml` — GitHub Pages, on push to `main`.
+- `edgeone.yml` — EdgeOne Pages, as a direct upload of `demo/.output/public`: `main` goes to the production environment, `develop` to preview. It needs the `EDGEONE_API_TOKEN` repository secret (format: the token copied as-is from the EdgeOne Makers console's “API Token” tab — one opaque string, not a `SecretId`/`SecretKey` pair, with no `Bearer`, quotes or surrounding whitespace) and takes the project name from the `EDGEONE_PROJECT_NAME` repository variable (default `markuxt`). The EdgeOne project must be of the direct-upload type.
+
+Either way EdgeOne itself must never build this repository: its Nuxt tooling assumes the repo root is the app, but the root is the markuxt layer and the app is `demo/`.
 
 ## Development Workflow
 
