@@ -166,6 +166,22 @@ export default defineNuxtConfig({
       // images (copied above) are included.
       await generateLqipManifest(rootDir);
     },
+
+    // Nuxt 4.7.0 still passes Vite 7's `css.devSourcemap` (off for the client,
+    // on for the server), which Vite 8 renamed to `dev.sourcemap.css` and
+    // flags as deprecated on every build. Forward the value under the new
+    // key and drop the old one; a no-op once Nuxt stops setting it.
+    'vite:extendConfig': (config) => {
+      const cssDevSourcemap = config.css?.devSourcemap;
+      if (cssDevSourcemap === undefined) return;
+
+      if (config.css) config.css.devSourcemap = undefined;
+      if (cssDevSourcemap) {
+        const previous = config.dev?.sourcemap;
+        const js = previous === false ? { js: false } : { js: true, ...(typeof previous === 'object' ? previous : {}) };
+        Object.assign(config, { dev: { ...config.dev, sourcemap: { ...js, css: true } } });
+      }
+    },
   },
 
   app: {
@@ -279,6 +295,13 @@ export default defineNuxtConfig({
   vite: {
     optimizeDeps: {
       include: ['@nuxt/content', 'mermaid'],
+    },
+    build: {
+      // Mermaid's lazily loaded diagram chunk is ~580 KB (only fetched on
+      // pages with a ```mermaid block), so Vite's default 500 kB limit warns
+      // on every build. Manual code splitting is not an option: splitting that
+      // chunk breaks Mermaid at runtime ("h is not a function").
+      chunkSizeWarningLimit: 600,
     },
   },
 });
