@@ -6,6 +6,7 @@ name: Deploy to EdgeOne Pages
 # layer and the app is demo/.
 #   main    → production environment
 #   develop → preview environment
+# A manual run can override the environment with its "environment" input.
 # Requires the EDGEONE_API_TOKEN repository secret. The project name comes
 # from the EDGEONE_PROJECT_NAME repository variable (default: markuxt).
 on:
@@ -21,6 +22,16 @@ on:
       - 'pnpm-workspace.yaml'
       - '.github/workflows/edgeone.yml'
   workflow_dispatch:
+    inputs:
+      environment:
+        description: "EdgeOne environment to deploy to (auto: main → production, any other branch → preview)"
+        type: choice
+        required: false
+        default: auto
+        options:
+          - auto
+          - preview
+          - production
 
 permissions:
   contents: read
@@ -57,6 +68,7 @@ jobs:
         env:
           EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
           EDGEONE_PROJECT_NAME: ${{ vars.EDGEONE_PROJECT_NAME || 'markuxt' }}
-          EDGEONE_ENV: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+          # Manual runs: the chosen environment, or the branch rule for "auto".
+          EDGEONE_ENV: ${{ github.event_name == 'workflow_dispatch' && inputs.environment != 'auto' && inputs.environment || (github.ref == 'refs/heads/main' && 'production' || 'preview') }}
         # edgeone@1: `edgeone pages` is the v1 command name; v2 may rename it.
         run: npx edgeone@1 pages deploy demo/.output/public -n "$EDGEONE_PROJECT_NAME" -t "$EDGEONE_API_TOKEN" -e "$EDGEONE_ENV"
