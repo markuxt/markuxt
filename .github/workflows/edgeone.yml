@@ -32,6 +32,11 @@ on:
           - auto
           - preview
           - production
+      debug:
+        description: "Print the EdgeOne CLI's API requests and responses (the token stays masked)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -70,5 +75,6 @@ jobs:
           EDGEONE_PROJECT_NAME: ${{ vars.EDGEONE_PROJECT_NAME || 'markuxt' }}
           # Manual runs: the chosen environment, or the branch rule for "auto".
           EDGEONE_ENV: ${{ github.event_name == 'workflow_dispatch' && inputs.environment != 'auto' && inputs.environment || (github.ref == 'refs/heads/main' && 'production' || 'preview') }}
+          DEBUG: ${{ github.event_name == 'workflow_dispatch' && inputs.debug && '1' || '' }}
         # edgeone@1: `edgeone pages` is the v1 command name; v2 may rename it.
         run: npx edgeone@1 pages deploy demo/.output/public -n "$EDGEONE_PROJECT_NAME" -t "$EDGEONE_API_TOKEN" -e "$EDGEONE_ENV"
