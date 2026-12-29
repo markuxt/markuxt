@@ -122,6 +122,7 @@ export default defineNuxtConfig({
     'markuxt-i18n-locales',
     'markuxt-member-routes',
     'markuxt-section-prerender',
+    'markuxt-pagination',
     'markuxt-head',
     '@nuxtjs/i18n',
   ],
@@ -130,6 +131,7 @@ export default defineNuxtConfig({
     'markuxt-i18n-locales': resolve(__dirname, 'src/modules/markuxt-i18n-locales.ts'),
     'markuxt-member-routes': resolve(__dirname, 'src/modules/markuxt-member-routes.ts'),
     'markuxt-section-prerender': resolve(__dirname, 'src/modules/markuxt-section-prerender.ts'),
+    'markuxt-pagination': resolve(__dirname, 'src/modules/markuxt-pagination.ts'),
     'markuxt-head': resolve(__dirname, 'src/modules/markuxt-head.ts'),
   },
 

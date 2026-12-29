@@ -34,6 +34,13 @@
       :heading-level="2"
     />
     <p v-else class="no-results">{{ t('members.noResults') }}</p>
+
+    <Pagination
+      v-if="paginated"
+      :page="page"
+      :total-pages="totalPages"
+      @update:page="setPage"
+    />
   </div>
 </template>
 
@@ -59,21 +66,14 @@ const props = defineProps<{
 
 const { t } = useI18n()
 
-// Fetch all members
-const _locale = useActiveLocale()
-const _defaultLocale = useDefaultLocale()
-const _localeOrder = useLocaleOrder()
-const { data: allMembers } = await useAsyncData(`members-${_locale.value}`, async () => {
-  const docs = await queryContent('/members')
-    .where({ _hidden: { $ne: true } })
-    .where({ _extension: 'md' }).find()
-  // NOTE: useDefaultLocale() returns a plain string (unlike the other two,
-  // which are computed refs) — no `.value` here.
-  return mergeByPath(docs, _locale.value, _defaultLocale, _localeOrder.value)
-}, { watch: [_locale] })
+// One page of the active category — or the whole listing when the site does
+// not paginate members (appConfig.markuxt.pagination.members in nuxt.config.ts).
+const { items, paginated, page, totalPages, setPage } = await useSectionListing<any>('members', {
+  category: () => props.activeCategory,
+})
 
 const processedMembers = computed<Member[]>(() => {
-  const members = (allMembers.value || []).map((member): Member => {
+  const members = (items.value || []).map((member): Member => {
     const processed = {
       ...member,
       name: member.name || member.title || t('members.unknown'),
@@ -96,7 +96,8 @@ const filterCategories = computed(() => [
 ])
 
 const filteredMembers = computed(() => {
-  if (props.activeCategory === 'all') {
+  // Paged members arrive already filtered to the category by the endpoint.
+  if (paginated || props.activeCategory === 'all') {
     return processedMembers.value
   }
   return processedMembers.value.filter(m => m.category === props.activeCategory)

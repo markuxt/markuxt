@@ -170,5 +170,10 @@
 
   "error.notFound": "Page Not Found",
   "error.notFoundDesc": "The page you are looking for doesn't exist or has been moved.",
-  "error.backHome": "Back to Home"
+  "error.backHome": "Back to Home",
+  "pagination.ariaLabel": "Pagination",
+  "pagination.previous": "Previous",
+  "pagination.next": "Next",
+  "pagination.pageLabel": "Page {page} of {total}",
+  "pagination.gotoPage": "Go to page {page}"
 }

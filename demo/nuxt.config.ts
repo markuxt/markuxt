@@ -105,6 +105,16 @@ export default defineNuxtConfig({
           { key: 'contributors', labelKey: 'members.contributors' },
         ],
       },
+      // Page sizes of the section listings. Small here so the demo shows the
+      // pager; a real site uses 10–30. Leave a section out to list it on one
+      // page (the default). See app.config.d.ts.
+      pagination: {
+        members: 2,
+        publications: 2,
+        projects: 2,
+        positions: 2,
+        news: 2,
+      },
     },
   },
 });

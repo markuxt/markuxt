@@ -23,6 +23,13 @@
           <h2>{{ t('news.noNews') }}</h2>
           <p>{{ t('news.checkBack') }}</p>
         </div>
+
+        <Pagination
+          v-if="paginated"
+          :page="page"
+          :total-pages="totalPages"
+          @update:page="setPage"
+        />
       </div>
     </div>
   </div>
@@ -39,21 +46,16 @@ interface NewsItem {
 
 const { t } = useI18n()
 
-// Fetch all news
-const _locale = useActiveLocale()
-const _defaultLocale = useDefaultLocale()
-const _localeOrder = useLocaleOrder()
-const { data: newsItems } = await useAsyncData(`news-${_locale.value}`, async () => {
-  const docs = await queryContent('/news')
-    .where({ _hidden: { $ne: true } })
-    .sort({ date: -1 })
-    .where({ _extension: 'md' }).find()
-  return mergeByPath(docs, _locale.value, _defaultLocale, _localeOrder.value).sort(byDateDesc)
-}, { watch: [_locale] })
+// One page at a time when `appConfig.markuxt.pagination.news` is set in
+// nuxt.config.ts (paged items arrive newest-first and dated); the whole
+// listing otherwise, as before.
+const { items: newsItems, paginated, page, totalPages, setPage } = await useSectionListing<NewsItem>('news')
 
-const safeNewsItems = computed(() =>
-  (newsItems.value ?? []).filter((item: any) => typeof item.date === 'string') as unknown as NewsItem[]
-)
+const safeNewsItems = computed(() => {
+  const items = newsItems.value ?? []
+  const dated = items.filter((item: any) => typeof item.date === 'string')
+  return (paginated ? dated : dated.sort(byDateDesc)) as unknown as NewsItem[]
+})
 
 useHead({
   title: () => t('news.pageTitle'),

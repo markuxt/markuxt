@@ -16,7 +16,7 @@
             :key="filter.key"
             class="status-filter__btn"
             :class="{ 'status-filter__btn--active': activeFilter === filter.key }"
-            @click="activeFilter = filter.key"
+            @click="setFilter(filter.key)"
           >
             <span class="status-filter__dot" :class="`status-dot--${filter.key}`"></span>
             {{ filter.name }}
@@ -74,6 +74,15 @@
         <div class="no-results" v-else>
           <p>{{ t('projects.noResults') }}</p>
         </div>
+
+        <!-- With pagination the status filter narrows the current page, so a
+             filter change starts again at page 1. -->
+        <Pagination
+          v-if="paginated"
+          :page="page"
+          :total-pages="totalPages"
+          @update:page="setPage"
+        />
       </div>
     </div>
   </div>
@@ -146,16 +155,9 @@ const getStatusIcon = (status?: string) => {
   return statusIconMap[status || ''] || Help
 }
 
-// Fetch projects
-const _locale = useActiveLocale()
-const _defaultLocale = useDefaultLocale()
-const _localeOrder = useLocaleOrder()
-const { data: projects } = await useAsyncData(`projects-${_locale.value}`, async () => {
-  const docs = await queryContent('/projects')
-    .where({ _hidden: { $ne: true } })
-    .where({ _extension: 'md' }).find()
-  return mergeByPath(docs, _locale.value, _defaultLocale, _localeOrder.value)
-}, { watch: [_locale] })
+// One page at a time when `appConfig.markuxt.pagination.projects` is set in
+// nuxt.config.ts; the whole listing otherwise.
+const { items: projects, paginated, page, totalPages, setPage } = await useSectionListing<Project>('projects')
 
 const projectList = computed(() => projects.value ?? [])
 
@@ -165,6 +167,11 @@ const filteredProjects = computed(() => {
   }
   return projectList.value.filter(p => p.status === activeFilter.value)
 })
+
+const setFilter = (key: string) => {
+  activeFilter.value = key
+  if (paginated) setPage(1)
+}
 
 // Handle image paths: resolve relative content paths, then apply base URL
 const getProjectImage = (imagePath?: string, contentId?: string) => {

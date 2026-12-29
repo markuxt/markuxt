@@ -53,6 +53,18 @@ declare module 'nuxt/schema' {
           groupByRole?: boolean
         }>
       }
+      /**
+       * Page size of a section listing. A section that is not listed shows
+       * everything on one page (the whole listing in the page payload, as
+       * before). A listed section is served from a build-time index: one
+       * static JSON file per page and locale
+       * (`/api/markuxt/<section>/pages/<n>.<locale>.json`, members per
+       * category) that carries frontmatter only, and the listing page fetches
+       * just the page it shows — `pagination: { publications: 20 }` or
+       * `{ perPage: 20 }`. The page is mirrored into `?page=`. Pager labels
+       * come from the site's `pagination.*` i18n keys (English fallback).
+       */
+      pagination?: Partial<Record<'members' | 'publications' | 'projects' | 'positions' | 'news', number | { perPage: number }>>
     }
   }
 }
