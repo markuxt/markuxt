@@ -25,9 +25,11 @@ export function useMemberCategories() {
 
   // Cast: Nuxt derives the consumer's AppConfig type from its nuxt.config
   // literal, which need not spell out every optional field declared in
-  // app.config.d.ts (e.g. `groupByRole`).
+  // app.config.d.ts (e.g. `groupByRole`) — or the key at all (a site without
+  // members omits `members` entirely), so the literal type has no `members`.
   const raw = computed(() =>
-    (appConfig.markuxt?.members?.categories ?? []) as MemberCategoryConfig[]
+    ((appConfig as { markuxt?: { members?: { categories?: unknown[] } } }).markuxt?.members?.categories ??
+      []) as MemberCategoryConfig[]
   )
 
   const categories = computed(() =>
