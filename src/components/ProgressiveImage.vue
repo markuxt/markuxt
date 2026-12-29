@@ -22,22 +22,28 @@
 
     No-JS safe: the <img> is visible by default; the fade-in is gated on a `.js`
     class an inline head script sets, so without JS the image still paints.
+
+    The markup is phrasing content only (span > span/img, never div): markdown
+    images render this component through ProseImg inside a <p>, and a <div>
+    there makes the browser's HTML parser close the paragraph early and
+    restructure the DOM — which surfaces as a production hydration mismatch on
+    every article with an image. Display is set by the mode classes below.
   -->
-  <div
+  <span
     class="prog-img"
     :class="[wrapperClass, modeClass, { 'prog-img--loaded': loaded, 'prog-img--error': error, 'prog-img--borderless': !bordered, 'prog-img--transparent': transparent, 'prog-img--limit': limitSize }]"
   >
-    <div
+    <span
       v-if="placeholder && !error"
       class="prog-img__placeholder"
       :style="{ backgroundImage: `url(${placeholder})` }"
       aria-hidden="true"
-    ></div>
-    <div
+    ></span>
+    <span
       v-else-if="!loaded && !error"
       class="prog-img__shimmer"
       aria-hidden="true"
-    ></div>
+    ></span>
     <img
       ref="imgRef"
       :src="src"
@@ -51,7 +57,7 @@
       @load="loaded = true"
       @error="loaded = true, error = true"
     />
-  </div>
+  </span>
 </template>
 
 <script setup lang="ts">
@@ -192,7 +198,9 @@ watch(
   max-height: 100vh;
 }
 
-/* Blurred low-res placeholder. Inset + scale hide the blur's transparent edge. */
+/* Blurred low-res placeholder. Inset + scale hide the blur's transparent edge.
+ * The placeholder layers are absolutely positioned, so they display as blocks
+ * regardless of the span element they render as. */
 .prog-img__placeholder {
   position: absolute;
   inset: -2px;

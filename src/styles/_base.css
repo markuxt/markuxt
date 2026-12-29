@@ -27,3 +27,18 @@ body {
   background-size: 40px 40px;
   min-height: 100vh;
 }
+
+/* Keyboard focus: every interactive element gets a visible ring when it is
+   reached by keyboard (or assistive technology); mouse clicks keep the
+   browser's ring-less look because of :focus-visible. The ring follows the
+   palette in both color modes; sites can override `--focus-ring-color` /
+   `--focus-ring-width`. */
+:root {
+  --focus-ring-color: var(--color-secondary);
+  --focus-ring-width: 2px;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: 2px;
+}

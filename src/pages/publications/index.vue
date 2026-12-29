@@ -3,6 +3,7 @@
     <div class="section">
       <div class="container">
         <SectionTitle
+          :level="1"
           :overline="t('home.research')"
           :title="t('nav.publications')"
           :description="t('publications.description')"
@@ -15,7 +16,7 @@
             :key="yearGroup.year"
             class="publication-year-group"
           >
-            <h3 class="publication-year">{{ yearGroup.year }}</h3>
+            <h2 class="publication-year">{{ yearGroup.year }}</h2>
             <div class="publication-year__grid">
               <PublicationCard
                 v-for="pub in yearGroup.publications"
@@ -87,8 +88,8 @@ const publicationsByYear = computed(() => {
 })
 
 useHead({
-  title: t('publications.pageTitle'),
-  meta: [
+  title: () => t('publications.pageTitle'),
+  meta: () => [
     { name: 'description', content: t('publications.pageDescription') }
   ]
 })

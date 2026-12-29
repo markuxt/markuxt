@@ -1,7 +1,7 @@
 <template>
   <div class="section-title" :class="`section-title--${align}`">
     <span class="section-title__overline" v-if="overline">{{ overline }}</span>
-    <h2 class="section-title__title">{{ title }}</h2>
+    <component :is="`h${level}`" class="section-title__title">{{ title }}</component>
     <p class="section-title__description" v-if="description">
       {{ description }}
     </p>
@@ -15,10 +15,15 @@ interface Props {
   overline?: string
   description?: string
   align?: 'left' | 'center'
+  /** Heading level. A listing page's title is its <h1> (nothing else on the
+   *  page outranks it); the home page keeps the default <h2> under the hero's
+   *  <h1>. Card titles then follow one level below whatever is used here. */
+  level?: 1 | 2 | 3 | 4 | 5 | 6
 }
 
 withDefaults(defineProps<Props>(), {
-  align: 'left'
+  align: 'left',
+  level: 2,
 })
 </script>
 

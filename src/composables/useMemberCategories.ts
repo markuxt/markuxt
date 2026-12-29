@@ -13,11 +13,22 @@ import { computed } from 'vue'
  * categories. With none configured, the Members page simply lists everyone
  * (no filter bar) and unknown category keys fall back to their raw label.
  */
+export interface MemberCategoryConfig {
+  key: string
+  labelKey: string
+  groupByRole?: boolean
+}
+
 export function useMemberCategories() {
   const appConfig = useAppConfig()
   const { t } = useI18n()
 
-  const raw = computed(() => appConfig.markuxt?.members?.categories ?? [])
+  // Cast: Nuxt derives the consumer's AppConfig type from its nuxt.config
+  // literal, which need not spell out every optional field declared in
+  // app.config.d.ts (e.g. `groupByRole`).
+  const raw = computed(() =>
+    (appConfig.markuxt?.members?.categories ?? []) as MemberCategoryConfig[]
+  )
 
   const categories = computed(() =>
     raw.value.map((c) => ({

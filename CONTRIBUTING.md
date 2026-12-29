@@ -92,9 +92,10 @@ Markuxt is a **Nuxt layer** — consuming sites `extends: ['@markuxt/markuxt']` 
 | `src/pages/`                | All route pages (index, members, news, projects, positions, publications) |
 | `src/layouts/`              | Default layout with header + footer                                       |
 | `src/styles/`               | Design system — CSS custom properties for colors, spacing, typography     |
-| `src/middleware/`           | Navigation guard (unlisted pages return 404)                              |
+| `src/modules/`              | Layer modules: locale auto-detection, prerender routes, head cleanup       |
+| `src/plugins/`              | Nuxt plugins, including the navigation guard (unlisted sections 404)      |
+| `src/utils/`                | Shared helpers (section list, frontmatter date parsing)                   |
 | `src/content-transformers/` | Custom Nuxt Content transformer for binary assets                         |
-| `src/plugins/`              | Nuxt client/server plugins                                                |
 
 ### Content Asset Sync
 

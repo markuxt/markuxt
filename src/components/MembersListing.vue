@@ -21,8 +21,8 @@
         :key="group.role"
         class="members-role"
       >
-        <h3 v-if="group.role" class="members-role__title">{{ group.role }}</h3>
-        <MembersGrid :members="group.members" :groupBy="false" />
+        <h2 v-if="group.role" class="members-role__title">{{ group.role }}</h2>
+        <MembersGrid :members="group.members" :groupBy="false" :heading-level="3" />
       </section>
     </template>
 
@@ -31,6 +31,7 @@
       v-else-if="filteredMembers.length > 0"
       :members="filteredMembers"
       :groupBy="false"
+      :heading-level="2"
     />
     <p v-else class="no-results">{{ t('members.noResults') }}</p>
   </div>

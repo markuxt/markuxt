@@ -3,6 +3,7 @@
     <div class="section">
       <div class="container">
         <SectionTitle
+          :level="1"
           :overline="t('home.research')"
           :title="t('nav.projects')"
           :description="t('projects.description')"
@@ -39,7 +40,7 @@
             </div>
             <div class="project-card__content">
               <div class="project-card__header">
-                <h3 class="project-card__title">{{ project.title }}</h3>
+                <h2 class="project-card__title"><BreakableText :text="project.title" /></h2>
                 <span v-if="project.status" class="status-badge" :class="`status-badge--${project.status}`">
                   <span class="status-badge__dot"></span>
                   {{ statusLabels[project.status as ProjectStatus] || project.status }}
@@ -65,9 +66,9 @@
           <div class="placeholder-icon">
             <Experiment class="icon-inline" theme="outline" :size="64" fill="var(--color-accent)" :stroke-width="2" />
           </div>
-          <h3>{{ t('projects.comingSoon') }}</h3>
+          <h2>{{ t('projects.comingSoon') }}</h2>
           <p>{{ t('projects.comingSoonDesc') }}</p>
-          <NuxtLink to="/publications" class="btn btn-secondary">{{ t('projects.viewPublications') }}</NuxtLink>
+          <NuxtLink v-if="publicationsListed" to="/publications" class="btn btn-secondary">{{ t('projects.viewPublications') }}</NuxtLink>
         </div>
 
         <div class="no-results" v-else>
@@ -88,6 +89,10 @@ import Setting from '@icon-park/vue-next/es/icons/Setting'
 import Help from '@icon-park/vue-next/es/icons/Help'
 
 const { t } = useI18n()
+// The empty state offers the publications page as a fallback — but only when
+// the site actually lists that section (it 404s otherwise).
+const sectionListed = useSectionListed()
+const publicationsListed = computed(() => sectionListed('/publications'))
 
 interface Project {
   title: string
@@ -172,8 +177,8 @@ const getProjectImage = (imagePath?: string, contentId?: string) => {
 }
 
 useHead({
-  title: t('projects.pageTitle'),
-  meta: [
+  title: () => t('projects.pageTitle'),
+  meta: () => [
     { name: 'description', content: t('projects.pageDescription') }
   ]
 })
@@ -436,7 +441,7 @@ useHead({
   margin-bottom: var(--spacing-lg);
 }
 
-.projects-placeholder h3 {
+.projects-placeholder h2 {
   font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 600;

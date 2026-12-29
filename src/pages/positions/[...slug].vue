@@ -34,7 +34,7 @@
         <div v-if="position.body?.children?.length" class="position-section animate-fade-in-up delay-200">
           <div class="position-section__header">
             <FileStaff class="icon-inline" theme="outline" :size="20" fill="currentColor" :stroke-width="2.8" />
-            <h3>{{ t('positions.aboutPosition') }}</h3>
+            <h2>{{ t('positions.aboutPosition') }}</h2>
           </div>
           <div class="position-section__body position-section__body--content">
             <ContentRenderer :value="position" />
@@ -45,7 +45,7 @@
         <div v-if="position.requirements" class="position-section animate-fade-in-up delay-300">
           <div class="position-section__header">
             <CheckCorrect class="icon-inline" theme="outline" :size="20" fill="currentColor" :stroke-width="2.8" />
-            <h3>{{ t('positions.requirements') }}</h3>
+            <h2>{{ t('positions.requirements') }}</h2>
           </div>
           <div class="position-section__body">
             <ul class="requirements-list">
@@ -98,7 +98,11 @@ const route = useRoute()
 // For catch-all route [...slug], params.slug is an array
 const slug = computed(() => {
   const slugParam = route.params.slug
-  return Array.isArray(slugParam) ? slugParam.join('/') : slugParam
+  // GitHub Pages 301-redirects /news/foo → /news/foo/, which reaches the
+  // catch-all param as 'foo/'. Strip the slashes so the useAsyncData keys below
+  // match the prerendered payload — otherwise every detail load fetches again.
+  return (Array.isArray(slugParam) ? slugParam.join('/') : String(slugParam ?? ''))
+    .replace(/^\/+|\/+$/g, '')
 })
 
 const { data: positionData } = await useAsyncData(`position-${slug.value}-${locale.value}`, async () => {
@@ -292,7 +296,7 @@ useHead({
   color: var(--color-on-brand);
 }
 
-.position-section__header h3 {
+.position-section__header h2 {
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 600;

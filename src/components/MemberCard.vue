@@ -49,7 +49,7 @@
       </div>
     </div>
     <div class="member-card__content">
-      <h3 class="member-card__name">{{ member.name }}</h3>
+      <component :is="`h${headingLevel}`" class="member-card__name">{{ member.name }}</component>
       <p class="member-card__role">{{ member.role || member.title }}</p>
       <p v-if="member.interests && member.interests.length" class="member-card__interests">
         {{ formattedInterests }}
@@ -81,9 +81,13 @@ interface Member {
 
 interface Props {
   member: Member
+  /** Heading level of the name — one below the heading that introduces the
+   *  grid (the home page's <h2> section title, or a role sub-heading on the
+   *  Members page). */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), { headingLevel: 3 })
 
 const { t } = useI18n()
 const config = useRuntimeConfig()
@@ -136,6 +140,12 @@ const memberLink = computed(() => {
   position: absolute;
   inset: 0;
   z-index: 1;
+}
+
+/* The card clips its children, so the keyboard focus ring is drawn inside. */
+.member-card__link:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--radius-xl);
 }
 
 .member-card:hover {

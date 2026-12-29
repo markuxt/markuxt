@@ -3,6 +3,7 @@
     <div class="section">
       <div class="container">
         <SectionTitle
+          :level="1"
           :overline="t('home.ourTeam')"
           :title="t('members.section')"
           :description="t('home.teamDescription')"
@@ -37,7 +38,7 @@ const activeName = computed(() => {
 
 useHead({
   title: () => `${activeName.value} | ${t('members.pageTitle')}`,
-  meta: [
+  meta: () => [
     { name: 'description', content: t('members.pageDescription') }
   ]
 })

@@ -32,7 +32,7 @@
     <!-- Related News -->
     <div class="section" v-if="news && relatedNews.length > 0">
       <div class="container">
-        <h3 class="related-news__title">{{ t('news.related') }}</h3>
+        <h2 class="related-news__title">{{ t('news.related') }}</h2>
         <div class="related-news__grid">
           <NewsCard
             v-for="item in relatedNews"
@@ -69,7 +69,11 @@ const locale = computed(() => (route.query.lang as string) || ($i18n as any)?.lo
 // Compute slug to support catch-all route [...slug] (array or string)
 const slug = computed(() => {
   const slugParam = route.params.slug
-  return Array.isArray(slugParam) ? slugParam.join('/') : slugParam
+  // GitHub Pages 301-redirects /news/foo → /news/foo/, which reaches the
+  // catch-all param as 'foo/'. Strip the slashes so the useAsyncData keys below
+  // match the prerendered payload — otherwise every detail load fetches again.
+  return (Array.isArray(slugParam) ? slugParam.join('/') : String(slugParam ?? ''))
+    .replace(/^\/+|\/+$/g, '')
 })
 
 // Fetch current news post (watch slug for navigation)
@@ -87,13 +91,17 @@ const { data: news } = await useAsyncData(() => `news-${slug.value}-${locale.val
 provide('contentId', computed(() => news.value?._id || ''))
 
 // Fetch related news (exclude current)
-const { data: allNews } = await useAsyncData('news-related', () =>
-  queryContent('/news')
+// Locale variants of one post share a path; merge them so a post counts once,
+// in the active locale, and re-run when the locale switches.
+const relatedLocale = useActiveLocale()
+const relatedLocaleOrder = useLocaleOrder()
+const { data: allNews } = await useAsyncData(`news-related-${slug.value}-${relatedLocale.value}`, async () => {
+  const docs = await queryContent('/news')
     .where({ _hidden: { $ne: true } })
     .sort({ date: -1 })
-    .limit(6)
     .where({ _extension: 'md' }).find()
-)
+  return mergeByPath(docs, relatedLocale.value, defaultLocale, relatedLocaleOrder.value).sort(byDateDesc)
+}, { watch: [relatedLocale] })
 
 const relatedNews = computed(() => {
   if (!allNews.value || !news.value) return []
@@ -104,13 +112,9 @@ const relatedNews = computed(() => {
 })
 
 const formattedDate = computed(() => {
-  if (!news.value?.date) return ''
-  const date = new Date(news.value.date)
-  return date.toLocaleDateString(locale.value === 'zh-CN' ? 'zh-CN' : 'en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  })
+  const date = parseContentDate(news.value?.date)
+  if (!date) return ''
+  return formatDate(date, locale.value, 'long')
 })
 
 // SEO

@@ -1,10 +1,10 @@
 <template>
   <video
     :src="refinedSrc"
-    :controls="controls"
-    :autoplay="autoplay"
-    :loop="loop"
-    :muted="muted"
+    :controls="controlsAttr"
+    :autoplay="autoplayAttr"
+    :loop="loopAttr"
+    :muted="mutedAttr"
     :poster="refinedPoster"
     :width="width"
     :height="height"
@@ -39,6 +39,14 @@ function resolve(src?: string): string | undefined {
   if (!basePath || basePath === '/' || resolved.startsWith(basePath)) return resolved
   return basePath.replace(/\/$/, '') + resolved
 }
+
+// Markdown hands boolean attributes down as strings (`controls=""`, or a
+// `:controls="false"` binding), while <video> wants `Booleanish` — normalise.
+const toBool = (value: string | boolean) => value === '' || value === 'true' || value === true
+const controlsAttr = computed(() => toBool(props.controls ?? true))
+const autoplayAttr = computed(() => toBool(props.autoplay ?? false))
+const loopAttr = computed(() => toBool(props.loop ?? false))
+const mutedAttr = computed(() => toBool(props.muted ?? false))
 
 const refinedSrc = computed(() => resolve(props.src))
 const refinedPoster = computed(() => resolve(props.poster))

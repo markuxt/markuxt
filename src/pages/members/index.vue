@@ -3,6 +3,7 @@
     <div class="section">
       <div class="container">
         <SectionTitle
+          :level="1"
           :overline="t('home.ourTeam')"
           :title="t('members.section')"
           :description="t('home.teamDescription')"
@@ -42,8 +43,8 @@ definePageMeta({
 })
 
 useHead({
-  title: t('members.pageTitle'),
-  meta: [
+  title: () => t('members.pageTitle'),
+  meta: () => [
     { name: 'description', content: t('members.pageDescription') }
   ]
 })
