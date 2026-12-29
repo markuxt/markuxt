@@ -7,10 +7,10 @@
         <h1 class="hero__title">{{ title || t('hero.title') }}</h1>
         <p class="hero__description">{{ description || t('hero.description') }}</p>
         <div class="hero__actions">
-          <NuxtLink to="/members" class="btn btn-primary">
+          <NuxtLink v-if="sectionListed('/members')" to="/members" class="btn btn-primary">
             {{ t('hero.meetTeam') }}
           </NuxtLink>
-          <NuxtLink to="/publications" class="btn btn-secondary">
+          <NuxtLink v-if="sectionListed('/publications')" to="/publications" class="btn btn-secondary">
             {{ t('hero.viewResearch') }}
           </NuxtLink>
         </div>
@@ -92,6 +92,8 @@ interface CarouselImage {
 }
 
 const { t } = useI18n()
+// The CTAs point at sections the site may have switched off.
+const sectionListed = useSectionListed()
 
 withDefaults(defineProps<Props>(), {
   badge: '',

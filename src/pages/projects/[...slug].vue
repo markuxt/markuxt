@@ -25,7 +25,7 @@
           <span v-if="project.status" class="project-header__badge" :class="`badge-${project.status}`">
             {{ project.status }}
           </span>
-          <h1 class="project-header__name">{{ project.title }}</h1>
+          <h1 class="project-header__name"><BreakableText :text="project.title" /></h1>
           <p v-if="project.year" class="project-header__year">{{ project.year }}</p>
         </div>
       </div>
@@ -38,7 +38,7 @@
         <div v-if="project.body?.children?.length" class="project-section animate-fade-in-up delay-200">
           <div class="project-section__header">
             <FileStaff class="icon-inline" theme="outline" :size="20" fill="currentColor" :stroke-width="2.8" />
-            <h3>{{ t('projects.aboutProject') }}</h3>
+            <h2>{{ t('projects.aboutProject') }}</h2>
           </div>
           <div class="project-section__body project-section__body--content">
             <ContentRenderer :value="project" />
@@ -77,7 +77,11 @@ const config = useRuntimeConfig()
 // For catch-all route [...slug], params.slug is an array
 const slug = computed(() => {
   const slugParam = route.params.slug
-  return Array.isArray(slugParam) ? slugParam.join('/') : slugParam
+  // GitHub Pages 301-redirects /news/foo → /news/foo/, which reaches the
+  // catch-all param as 'foo/'. Strip the slashes so the useAsyncData keys below
+  // match the prerendered payload — otherwise every detail load fetches again.
+  return (Array.isArray(slugParam) ? slugParam.join('/') : String(slugParam ?? ''))
+    .replace(/^\/+|\/+$/g, '')
 })
 
 const { data: projectData } = await useAsyncData(`project-${slug.value}-${locale.value}`, async () => {
@@ -322,7 +326,7 @@ useHead({
   color: var(--color-on-brand);
 }
 
-.project-section__header h3 {
+.project-section__header h2 {
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 600;

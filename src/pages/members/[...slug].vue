@@ -50,7 +50,7 @@
         <div v-if="member.interests && member.interests.length" class="profile-section animate-fade-in-up delay-200">
           <div class="profile-section__header">
             <Search class="icon-inline" theme="outline" :size="22" fill="currentColor" :stroke-width="2.8" />
-            <h3>{{ t('members.researchFocus') }}</h3>
+            <h2>{{ t('members.researchFocus') }}</h2>
           </div>
           <div class="profile-section__body">
             <div class="interest-tags">
@@ -67,7 +67,7 @@
         <div v-if="member.body?.children?.length" class="profile-section animate-fade-in-up delay-300">
           <div class="profile-section__header">
             <FileStaff class="icon-inline" theme="outline" :size="22" fill="currentColor" :stroke-width="2.8" />
-            <h3>{{ t('members.about') }}</h3>
+            <h2>{{ t('members.about') }}</h2>
           </div>
           <div class="profile-section__body profile-section__body--content">
             <ContentRenderer :value="member" />
@@ -78,7 +78,7 @@
         <div v-if="memberPublications.length > 0" class="profile-section animate-fade-in-up delay-400">
           <div class="profile-section__header">
             <FileText class="icon-inline" theme="outline" :size="22" fill="currentColor" :stroke-width="2.8" />
-            <h3>{{ t('members.publications') }}</h3>
+            <h2>{{ t('members.publications') }}</h2>
           </div>
           <div class="profile-section__body">
             <div class="publications-grid">
@@ -89,7 +89,7 @@
                 class="publication-card"
               >
                 <div class="publication-card__content">
-                  <h4 class="publication-card__title">{{ pub.title }}</h4>
+                  <h3 class="publication-card__title">{{ pub.title }}</h3>
                   <p class="publication-card__authors">{{ formatAuthors(pub.authors) }}</p>
                   <div class="publication-card__meta">
                     <span class="publication-card__venue">{{ pub.venue }}</span>
@@ -140,7 +140,11 @@ const config = useRuntimeConfig()
 // For catch-all route [...slug], params.slug is an array like ['staff', 'salman-ijaz']
 const slug = computed(() => {
   const slugParam = route.params.slug
-  return Array.isArray(slugParam) ? slugParam.join('/') : slugParam
+  // GitHub Pages 301-redirects /news/foo → /news/foo/, which reaches the
+  // catch-all param as 'foo/'. Strip the slashes so the useAsyncData keys below
+  // match the prerendered payload — otherwise every detail load fetches again.
+  return (Array.isArray(slugParam) ? slugParam.join('/') : String(slugParam ?? ''))
+    .replace(/^\/+|\/+$/g, '')
 })
 
 const { data: memberData } = await useAsyncData(`member-${slug.value}-${locale.value}`, async () => {
@@ -453,7 +457,7 @@ useHead({
   color: var(--color-accent);
 }
 
-.profile-section__header h3 {
+.profile-section__header h2 {
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 600;

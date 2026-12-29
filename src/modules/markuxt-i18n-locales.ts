@@ -59,9 +59,11 @@ export default defineNuxtModule({
         if (!locales.length) return
 
         // applyLayerOptions() calls this hook at `modules:done`, so registration
-        // order relative to @nuxtjs/i18n does not matter.
-        nuxt.hook('i18n:registerModule', (register: (cfg: { langDir: string; locales: typeof locales }) => void) => {
-            register({ langDir: i18nDir, locales })
+        // order relative to @nuxtjs/i18n does not matter. The config is cast to
+        // the hook's own parameter type: our locale objects carry the fields
+        // @nuxtjs/i18n needs, phrased without its generics.
+        nuxt.hook('i18n:registerModule', (register) => {
+            register({ langDir: i18nDir, locales } as Parameters<typeof register>[0])
         })
     },
 })

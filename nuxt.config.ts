@@ -117,11 +117,20 @@ export default defineNuxtConfig({
   // must be listed in `modules` with a resolvable reference. We alias the
   // file to its bare name so the array reads cleanly; module resolution goes
   // through nuxt.options.alias (kit's _resolvePathGranularly).
-  modules: ['@nuxt/content', 'markuxt-i18n-locales', 'markuxt-member-routes', '@nuxtjs/i18n'],
+  modules: [
+    '@nuxt/content',
+    'markuxt-i18n-locales',
+    'markuxt-member-routes',
+    'markuxt-section-prerender',
+    'markuxt-head',
+    '@nuxtjs/i18n',
+  ],
 
   alias: {
     'markuxt-i18n-locales': resolve(__dirname, 'src/modules/markuxt-i18n-locales.ts'),
     'markuxt-member-routes': resolve(__dirname, 'src/modules/markuxt-member-routes.ts'),
+    'markuxt-section-prerender': resolve(__dirname, 'src/modules/markuxt-section-prerender.ts'),
+    'markuxt-head': resolve(__dirname, 'src/modules/markuxt-head.ts'),
   },
 
   // i18n — the layer sets strategy + defaults ONLY. Locales are auto-detected
@@ -221,6 +230,14 @@ export default defineNuxtConfig({
     },
     pageTransition: { name: 'page', mode: 'out-in' },
     baseURL: PUBLIC_BASE_URL,
+  },
+
+  // Nuxt 4.7 writes `404.html` as an empty client-only shell (no markup
+  // without JS, no <title>/<lang>, and the head links below that the site may
+  // have opted out of). Rendering the error page through the normal pipeline
+  // gives static hosts a real 404 page.
+  experimental: {
+    prerenderErrorPages: true,
   },
 
   // CSS — resolve relative to layer root, not the consuming site

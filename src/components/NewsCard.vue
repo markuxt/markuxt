@@ -4,7 +4,7 @@
       {{ formattedDate }}
     </time>
     <NuxtLink :to="news._path" class="news-card__link">
-      <h3 class="news-card__title">{{ news.title }}</h3>
+      <component :is="`h${headingLevel}`" class="news-card__title">{{ news.title }}</component>
     </NuxtLink>
     <p class="news-card__excerpt" v-if="news.description">
       {{ news.description }}
@@ -30,19 +30,22 @@ interface NewsItem {
 
 interface Props {
   news: NewsItem
+  /** Heading level of the card title — one below the heading that introduces
+   *  the list: 3 under the home page's <h2> section titles (default), 2 on the
+   *  /news listing, whose section title is the page's <h1>. */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), { headingLevel: 3 })
 
-const { locale } = useI18n()
+// The global locale, like the rest of the layer: under `no_prefix` on static
+// hosting the local composer lags one render behind after a switch.
+const locale = useActiveLocale()
 
 const formattedDate = computed(() => {
-  const date = props.news.date ? new Date(props.news.date) : new Date()
-  return date.toLocaleDateString(locale.value === 'zh-CN' ? 'zh-CN' : 'en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  })
+  const date = parseContentDate(props.news.date)
+  if (!date) return ''
+  return formatDate(date, locale.value)
 })
 </script>
 

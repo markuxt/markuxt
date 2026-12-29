@@ -32,7 +32,7 @@
         <div v-if="hasAbstract || screenshotUrl" class="publication-section animate-fade-in-up delay-200">
           <div class="publication-section__header">
             <FileStaff class="icon-inline" theme="outline" :size="20" fill="currentColor" :stroke-width="2.8" />
-            <h3>{{ t('publications.abstract') }}</h3>
+            <h2>{{ t('publications.abstract') }}</h2>
           </div>
           <div class="publication-section__body publication-section__body--content">
             <ProgressiveImage
@@ -50,7 +50,7 @@
         <div v-if="publication.keywords && publication.keywords.length" class="publication-section animate-fade-in-up delay-300">
           <div class="publication-section__header">
             <Key class="icon-inline" theme="outline" :size="20" fill="currentColor" :stroke-width="2.8" />
-            <h3>{{ t('publications.keywords') }}</h3>
+            <h2>{{ t('publications.keywords') }}</h2>
           </div>
           <div class="publication-section__body">
             <div class="keyword-tags">
@@ -65,7 +65,7 @@
         <div v-if="authorMembers.length > 0" class="publication-section animate-fade-in-up delay-400">
           <div class="publication-section__header">
             <Peoples class="icon-inline" theme="outline" :size="20" fill="currentColor" :stroke-width="2.8" />
-            <h3>{{ t('publications.memberAuthors') }}</h3>
+            <h2>{{ t('publications.memberAuthors') }}</h2>
           </div>
           <div class="publication-section__body">
             <div class="publication-members-grid">
@@ -125,7 +125,11 @@ const route = useRoute()
 // For catch-all route [...slug], params.slug is an array like ['2022', 'sensors-sensor-fusion']
 const slug = computed(() => {
   const slugParam = route.params.slug
-  return Array.isArray(slugParam) ? slugParam.join('/') : slugParam
+  // GitHub Pages 301-redirects /news/foo → /news/foo/, which reaches the
+  // catch-all param as 'foo/'. Strip the slashes so the useAsyncData keys below
+  // match the prerendered payload — otherwise every detail load fetches again.
+  return (Array.isArray(slugParam) ? slugParam.join('/') : String(slugParam ?? ''))
+    .replace(/^\/+|\/+$/g, '')
 })
 
 const { data: publicationData } = await useAsyncData(`publication-${slug.value}-${locale.value}`, async () => {
@@ -426,7 +430,7 @@ useHead({
   color: var(--color-on-brand);
 }
 
-.publication-section__header h3 {
+.publication-section__header h2 {
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 600;

@@ -1,6 +1,16 @@
 declare module 'nuxt/schema' {
   interface AppConfig {
     markuxt?: {
+      /**
+       * Load the default Fraunces + DM Sans web fonts from Google Fonts.
+       * Default `true`. Set `false` in a site that overrides
+       * `--font-display` / `--font-body` and ships its own faces — the
+       * stylesheet and preconnects are then dropped from every page.
+       * Read at build time from nuxt.config.ts `appConfig` (restart the dev
+       * server after changing it); a value set only in `app.config.ts` is
+       * not seen.
+       */
+      fonts?: boolean
       logo?: {
         src?: string
       }

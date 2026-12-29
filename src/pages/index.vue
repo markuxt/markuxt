@@ -3,7 +3,7 @@
     <Hero />
 
     <!-- Latest News -->
-    <section class="section" v-if="latestNews.length > 0">
+    <section class="section" v-if="latestNews.length > 0 && sectionListed('/news')">
       <div class="container">
         <SectionTitle
           :title="t('home.latestNews')"
@@ -17,7 +17,7 @@
             :news="item"
           />
         </div>
-        <div class="section__actions" v-if="hasMoreNews">
+        <div class="section__actions" v-if="hasMoreNews && sectionListed('/news')">
           <NuxtLink to="/news" class="btn btn-secondary">
             {{ t('home.viewAllNews') }}
           </NuxtLink>
@@ -26,7 +26,7 @@
     </section>
 
     <!-- Featured Members -->
-    <section class="section" v-if="featuredMembers.length > 0">
+    <section class="section" v-if="featuredMembers.length > 0 && sectionListed('/members')">
       <div class="container">
         <SectionTitle
           :overline="t('home.ourTeam')"
@@ -68,6 +68,7 @@ import { resolveComponent } from 'vue'
 
 const { t } = useI18n()
 const appConfig = useAppConfig()
+const sectionListed = useSectionListed()
 
 // Fetch latest news
 const _locale = useActiveLocale()
@@ -77,9 +78,8 @@ const { data: allNews } = await useAsyncData(`home-news-${_locale.value}`, async
   const docs = await queryContent('/news')
     .where({ _hidden: { $ne: true } })
     .sort({ date: -1 })
-    .limit(6)
     .where({ _extension: 'md' }).find()
-  return mergeByPath(docs, _locale.value, _defaultLocale, _localeOrder.value).slice(0, 3)
+  return mergeByPath(docs, _locale.value, _defaultLocale, _localeOrder.value).sort(byDateDesc).slice(0, 3)
 }, { watch: [_locale] })
 
 const latestNews = computed(() => allNews.value || [])
@@ -122,7 +122,7 @@ const researchAreas = computed(() => {
 })
 
 useHead({
-  title: t('home.pageTitle')
+  title: () => t('home.pageTitle')
 })
 </script>
 

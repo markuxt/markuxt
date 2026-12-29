@@ -35,6 +35,15 @@ Markuxt defaults to the **Seaside** theme (ocean blue/teal palette). Three addit
 
 To start a new site with a specific theme, clone the corresponding template repo and follow its README. The theme is applied entirely through CSS custom properties in `styles/_theme.css` — no build-time configuration needed.
 
+## Showcase
+
+Sites built with Markuxt — each is a Nuxt 4 project that extends `@markuxt/markuxt` and adds its own content, configuration and token overrides.
+
+| Site | Focus | Source |
+|------|-------|--------|
+| [Control System Lab](https://csl.unnc.space) (UNNC) | Control systems, robotics, aerospace | [csl-unnc/csl-unnc.github.io](https://github.com/csl-unnc/csl-unnc.github.io) |
+| [Digital Port Technologies Lab](https://trent105.unnc.space) (UNNC) | AI, optimisation, digital twin, intelligent ports | [trent105-unnc/trent105-unnc.github.io](https://github.com/trent105-unnc/trent105-unnc.github.io) |
+
 ## Architecture
 
 ```bash
@@ -46,9 +55,9 @@ markuxt/
 │   ├── components/           # Vue components (AppHeader, AppFooter, Hero, etc.)
 │   ├── composables/          # Shared composables
 │   ├── content-transformers/ # Custom Nuxt Content transformers
-│   ├── error.vue             # Custom 404 error page
+│   ├── error.vue             # Custom 404 error page (rendered inside the layout)
 │   ├── layouts/default.vue   # Default layout with header + footer
-│   ├── middleware/            # Route middleware (navigation guard)
+│   ├── modules/              # Layer modules (locale auto-detection, prerender routes, head)
 │   ├── pages/                # All page routes
 │   │   ├── index.vue         # Homepage
 │   │   ├── members/          # Members listing & detail pages
@@ -56,19 +65,25 @@ markuxt/
 │   │   ├── positions/        # Open positions
 │   │   ├── projects/         # Projects listing & detail pages
 │   │   └── publications/     # Publications listing & detail pages
-│   ├── plugins/              # Nuxt plugins
+│   ├── plugins/              # Nuxt plugins (incl. the navigation guard)
+│   ├── utils/                # Shared helpers (section list, date parsing)
 │   └── server/plugins/       # Server-side Nitro plugins
 └── package.json
 ```
 
 ## Configuration Reference
 
-Consuming sites configure Markuxt through `appConfig.markuxt` in their `nuxt.config.ts`:
+Consuming sites configure Markuxt through `appConfig.markuxt` in their `nuxt.config.ts`. Declare it there, not in `app.config.ts`: `navigation` and `fonts` are read at build time (route guarding, prerendering, the font links), and Nuxt only merges `app.config.ts` values at runtime.
 
 ```ts
 export default defineNuxtConfig({
   appConfig: {
     markuxt: {
+      // Load the default Fraunces + DM Sans web fonts from Google Fonts.
+      // Set to false when overriding --font-display / --font-body with your
+      // own (self-hosted) faces — the stylesheet is then not linked at all.
+      fonts: true,
+
       // Logo image path
       logo: {
         src: '/images/logo.png',
@@ -124,7 +139,7 @@ export default defineNuxtConfig({
 
 ### Navigation Guard
 
-Pages defined in `navigation` are accessible. Any markuxt section page (`/members`, `/publications`, `/projects`, `/positions`, `/news`) that is **not** listed will return a 404. The home page (`/`) is always accessible.
+Pages defined in `navigation` are accessible. Any markuxt section page (`/members`, `/publications`, `/projects`, `/positions`, `/news`) that is **not** listed returns a 404 and is left out of the static build (`nuxt generate` neither emits it nor logs an error for it). The home page (`/`) is always accessible.
 
 ### Member Categories
 

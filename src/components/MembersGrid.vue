@@ -10,6 +10,7 @@
           v-for="member in category.members"
           :key="member._id"
           :member="member"
+          :heading-level="headingLevel"
         />
       </div>
     </div>
@@ -36,10 +37,13 @@ interface Member {
 interface Props {
   members: Member[]
   groupBy?: boolean
+  /** Heading level of each member card's name (see MemberCard). */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  groupBy: true
+  groupBy: true,
+  headingLevel: 3
 })
 
 const { t } = useI18n()

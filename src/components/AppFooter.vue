@@ -14,7 +14,7 @@
 
       <!-- Quick Links -->
       <div class="footer__links">
-        <h4 class="footer__heading">{{ t('footer.quickLinks') }}</h4>
+        <h2 class="footer__heading">{{ t('footer.quickLinks') }}</h2>
         <nav class="footer__nav">
           <NuxtLink
             v-for="item in quickLinks"
@@ -27,7 +27,7 @@
 
       <!-- Contact -->
       <div class="footer__contact">
-        <h4 class="footer__heading">{{ t('footer.contact') }}</h4>
+        <h2 class="footer__heading">{{ t('footer.contact') }}</h2>
         <address class="footer__address">
           <p>
             <strong>{{ t('footer.director') }}</strong><br>
@@ -65,7 +65,13 @@ import LinkOut from '@icon-park/vue-next/es/icons/LinkOut'
 
 const { t } = useI18n()
 const appConfig = useAppConfig()
-const currentYear = new Date().getFullYear()
+// `useState` seeds the year at prerender and ships it in the payload — a plain
+// `new Date()` in setup would read the prerender year on the server and the
+// current one on the client, i.e. a guaranteed text mismatch every January.
+const currentYear = useState('markuxt-footer-year', () => new Date().getFullYear())
+onMounted(() => {
+  currentYear.value = new Date().getFullYear()
+})
 
 const contactEmail = computed(() => appConfig.markuxt?.contact?.email || '')
 const externalUrl = computed(() => appConfig.markuxt?.contact?.externalUrl || '')

@@ -3,6 +3,7 @@
     <div class="section">
       <div class="container">
         <SectionTitle
+          :level="1"
           :overline="t('news.overline')"
           :title="t('news.title')"
           :description="t('news.description')"
@@ -13,12 +14,13 @@
             v-for="item in safeNewsItems"
             :key="item._path"
             :news="item"
+            :heading-level="2"
           />
         </div>
 
         <div class="news-empty" v-else>
           <div class="news-empty__icon">📰</div>
-          <h3>{{ t('news.noNews') }}</h3>
+          <h2>{{ t('news.noNews') }}</h2>
           <p>{{ t('news.checkBack') }}</p>
         </div>
       </div>
@@ -46,7 +48,7 @@ const { data: newsItems } = await useAsyncData(`news-${_locale.value}`, async ()
     .where({ _hidden: { $ne: true } })
     .sort({ date: -1 })
     .where({ _extension: 'md' }).find()
-  return mergeByPath(docs, _locale.value, _defaultLocale, _localeOrder.value)
+  return mergeByPath(docs, _locale.value, _defaultLocale, _localeOrder.value).sort(byDateDesc)
 }, { watch: [_locale] })
 
 const safeNewsItems = computed(() =>
@@ -54,8 +56,8 @@ const safeNewsItems = computed(() =>
 )
 
 useHead({
-  title: t('news.pageTitle'),
-  meta: [
+  title: () => t('news.pageTitle'),
+  meta: () => [
     { name: 'description', content: t('news.pageDescription') }
   ]
 })
@@ -85,7 +87,7 @@ useHead({
   margin-bottom: var(--spacing-lg);
 }
 
-.news-empty h3 {
+.news-empty h2 {
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 600;

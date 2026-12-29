@@ -3,6 +3,7 @@
     <div class="section">
       <div class="container">
         <SectionTitle
+          :level="1"
           :overline="t('positions.overline')"
           :title="t('positions.title')"
           :description="t('positions.description')"
@@ -23,7 +24,7 @@
             class="position-card"
           >
             <div class="position-card__header">
-              <h3 class="position-card__title">{{ position.title }}</h3>
+              <h2 class="position-card__title">{{ position.title }}</h2>
               <span v-if="position.type" class="badge badge-accent">{{ position.type }}</span>
             </div>
             <p class="position-card__description" v-if="position.description">
@@ -39,13 +40,13 @@
           <div class="placeholder-icon">
             <Briefcase class="icon-inline" theme="outline" :size="64" fill="var(--color-accent)" :stroke-width="2" />
           </div>
-          <h3>{{ t('positions.noPositions') }}</h3>
+          <h2>{{ t('positions.noPositions') }}</h2>
           <p>{{ t('positions.checkBack') }}</p>
         </div>
 
         <!-- General Inquiry -->
         <div class="positions-contact">
-          <h3>{{ t('positions.interested') }}</h3>
+          <h2>{{ t('positions.interested') }}</h2>
           <p>
             {{ t('positions.contactText') }}
           </p>
@@ -86,8 +87,8 @@ const { data: positions } = await useAsyncData(`positions-${_locale.value}`, asy
 const positionsList = computed(() => positions.value || [])
 
 useHead({
-  title: t('positions.pageTitle'),
-  meta: [
+  title: () => t('positions.pageTitle'),
+  meta: () => [
     { name: 'description', content: t('positions.pageDescription') }
   ]
 })
@@ -211,7 +212,7 @@ useHead({
   align-items: center;
 }
 
-.positions-coming-soon h3 {
+.positions-coming-soon h2 {
   font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 600;
@@ -234,7 +235,7 @@ useHead({
   padding: var(--spacing-3xl) var(--spacing-xl);
 }
 
-.positions-contact h3 {
+.positions-contact h2 {
   font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 700;
