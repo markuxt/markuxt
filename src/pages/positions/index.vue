@@ -44,6 +44,13 @@
           <p>{{ t('positions.checkBack') }}</p>
         </div>
 
+        <Pagination
+          v-if="paginated"
+          :page="page"
+          :total-pages="totalPages"
+          @update:page="setPage"
+        />
+
         <!-- General Inquiry -->
         <div class="positions-contact">
           <h2>{{ t('positions.interested') }}</h2>
@@ -73,16 +80,9 @@ interface Position {
   _path?: string
 }
 
-// Fetch positions
-const _locale = useActiveLocale()
-const _defaultLocale = useDefaultLocale()
-const _localeOrder = useLocaleOrder()
-const { data: positions } = await useAsyncData(`positions-${_locale.value}`, async () => {
-  const docs = await queryContent('/positions')
-    .where({ _hidden: { $ne: true } })
-    .where({ _extension: 'md' }).find()
-  return mergeByPath(docs, _locale.value, _defaultLocale, _localeOrder.value)
-}, { watch: [_locale] })
+// One page at a time when `appConfig.markuxt.pagination.positions` is set in
+// nuxt.config.ts; the whole listing otherwise.
+const { items: positions, paginated, page, totalPages, setPage } = await useSectionListing<Position>('positions')
 
 const positionsList = computed(() => positions.value || [])
 

@@ -170,5 +170,10 @@
 
   "error.notFound": "页面未找到",
   "error.notFoundDesc": "您访问的页面不存在或已被移动。",
-  "error.backHome": "返回首页"
+  "error.backHome": "返回首页",
+  "pagination.ariaLabel": "分页导航",
+  "pagination.previous": "上一页",
+  "pagination.next": "下一页",
+  "pagination.pageLabel": "第 {page} 页，共 {total} 页",
+  "pagination.gotoPage": "前往第 {page} 页"
 }

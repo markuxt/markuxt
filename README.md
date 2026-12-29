@@ -14,6 +14,7 @@ Markuxt provides a complete theme layer — layouts, pages, components, content 
 - **Markdown-driven content** — Pages, members, publications, projects, positions, and news are all authored in Markdown with YAML frontmatter.
 - **Configurable navigation** — Define which pages appear in the header, footer, and route guard via a single `navigation` array in `appConfig`.
 - **Configurable member categories** — Define the member groups (e.g. Faculty / Students / Alumni) in `appConfig`; authors reference them from each member's `category:` frontmatter.
+- **Pagination** — Give any section listing a page size in `appConfig` and it is served from a build-time JSON index: the page payload carries one page of cards, not every document.
 - **Internationalization** — Built-in i18n support via `@nuxtjs/i18n`. Consuming sites provide their own locale files.
 - **Design system** — CSS custom properties for colors, spacing, typography, and more. Easy to override.
 - **Content transformers** — Binary assets (images, videos) placed next to Markdown files are automatically synced to `public/` for static serving.
@@ -132,6 +133,16 @@ export default defineNuxtConfig({
           { key: 'research-assistants', labelKey: 'members.researchAssistants', groupByRole: true },
         ],
       },
+
+      // Page sizes of the section listings (see Pagination below). A section
+      // that is not listed shows everything on one page.
+      pagination: {
+        publications: 20,
+        news: 10,
+        projects: 12,
+        positions: 20,
+        members: 30,
+      },
     },
   },
 })
@@ -140,6 +151,16 @@ export default defineNuxtConfig({
 ### Navigation Guard
 
 Pages defined in `navigation` are accessible. Any markuxt section page (`/members`, `/publications`, `/projects`, `/positions`, `/news`) that is **not** listed returns a 404 and is left out of the static build (`nuxt generate` neither emits it nor logs an error for it). The home page (`/`) is always accessible.
+
+### Pagination
+
+By default every listing puts all of its items on one page, and the whole section — Markdown bodies included — travels in that page's payload. On a site with hundreds of publications that is the heaviest page there is. `pagination` switches a section to a build-time index instead:
+
+- `nuxt generate` writes one static JSON file per page and locale — `/api/markuxt/<section>/pages/<n>.<locale>.json` (members per category: `/api/markuxt/members/pages/<category>/<n>.<locale>.json`) — holding that page's items with **frontmatter only**, plus `total`, `totalPages`, `perPage`. `pages/index.<locale>.json` carries just the counts. Only sections that are both listed in `navigation` and given a page size are written. Because a paged listing links only the page it shows, the build also hands every item's detail route to the crawler, so no detail page is lost.
+- The listing page fetches the page it shows: page 1 ships in the prerendered payload, any other page — or a language switch — is one small request. The current page is mirrored into `?page=` so a page can be linked to; out-of-range values fall back to the last page.
+- The pager (`Pagination.vue`) renders only when a listing has more than one page. Its labels are the site's `pagination.*` i18n keys (`previous`, `next`, `pageLabel`, `ariaLabel`, `gotoPage`; `{page}` / `{total}` placeholders) with an English fallback when a locale file predates them.
+
+Ordering is the same as the one-page listing: News newest first (dated items only), Publications by year then title, Members by the canonical member sort, Projects and Positions in content order. For Projects the status filter narrows the current page and returns to page 1 when changed; for Members each category is paged on its own route. A site that wants the full list back removes the section from `pagination`.
 
 ### Member Categories
 

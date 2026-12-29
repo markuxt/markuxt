@@ -30,6 +30,13 @@
         <p v-else class="no-results">
           {{ t('publications.noResults') }}
         </p>
+
+        <Pagination
+          v-if="paginated"
+          :page="page"
+          :total-pages="totalPages"
+          @update:page="setPage"
+        />
       </div>
     </div>
   </div>
@@ -44,21 +51,15 @@ interface Publication {
   venue?: string
   keywords?: string[]
   abstract?: string
+  description?: string
   _path?: string
 }
 
 const { t } = useI18n()
 
-// Fetch all publications
-const _locale = useActiveLocale()
-const _defaultLocale = useDefaultLocale()
-const _localeOrder = useLocaleOrder()
-const { data: publications } = await useAsyncData(`publications-${_locale.value}`, async () => {
-  const docs = await queryContent('/publications')
-    .where({ _hidden: { $ne: true } })
-    .where({ _extension: 'md' }).find()
-  return mergeByPath(docs, _locale.value, _defaultLocale, _localeOrder.value)
-}, { watch: [_locale] })
+// One page at a time when `appConfig.markuxt.pagination.publications` is set
+// in nuxt.config.ts (newest year first); the whole listing otherwise.
+const { items: publications, paginated, page, totalPages, setPage } = await useSectionListing<Publication>('publications')
 
 const processedPublications = computed(() => {
   return (publications.value || []).map(pub => ({
