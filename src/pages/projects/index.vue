@@ -25,6 +25,7 @@
         </div>
 
         <!-- Projects Grid -->
+        <span id="markuxt-listing-top" class="listing-top" tabindex="-1" />
         <div class="projects-grid" v-if="filteredProjects.length > 0">
           <NuxtLink
             v-for="project in filteredProjects"

@@ -113,9 +113,13 @@ export function useSectionListing<T extends Record<string, any>>(
     })
   }
 
-  const setPage = (next: number) => {
+  // Changing the page scrolls back to the first item of the listing (the
+  // `.listing-top` anchor the listing pages render above their list) and moves
+  // focus there, so keyboard and screen-reader users start at the new page.
+  const setPage = async (next: number) => {
     page.value = Math.min(Math.max(1, next), totalPages.value)
     if (import.meta.client) {
+      await nextTick()
       const anchor = document.getElementById('markuxt-listing-top')
       if (anchor) {
         anchor.scrollIntoView({ behavior: 'smooth', block: 'start' })

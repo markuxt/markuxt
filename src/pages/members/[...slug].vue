@@ -33,6 +33,9 @@
               <a v-if="member.scholar" :href="member.scholar" target="_blank" rel="noopener" class="profile-header__action" :aria-label="t('members.googleScholar')">
                 <Google class="icon-inline" theme="outline" :size="18" fill="currentColor" :stroke-width="2.5" />
               </a>
+              <a v-if="member.orcid" :href="`https://orcid.org/${member.orcid}`" target="_blank" rel="noopener" class="profile-header__action" :aria-label="t('members.orcid')">
+                <Orcid class="icon-inline" theme="outline" :size="18" fill="currentColor" :stroke-width="2.5" />
+              </a>
             </div>
           </div>
         </div>
@@ -122,6 +125,7 @@
 import ArrowLeft from '@icon-park/vue-next/es/icons/ArrowLeft'
 import Mail from '@icon-park/vue-next/es/icons/Mail'
 import Google from '@icon-park/vue-next/es/icons/Google'
+import Orcid from '@icon-park/vue-next/es/icons/IdCardH'
 import Search from '@icon-park/vue-next/es/icons/Search'
 import FileStaff from '@icon-park/vue-next/es/icons/FileStaff'
 import FileText from '@icon-park/vue-next/es/icons/FileText'

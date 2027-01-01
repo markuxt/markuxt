@@ -16,6 +16,7 @@
         </div>
 
         <!-- Positions Grid -->
+        <span id="markuxt-listing-top" class="listing-top" tabindex="-1" />
         <div class="positions-grid" v-if="positionsList.length > 0">
           <NuxtLink
             v-for="position in positionsList"

@@ -9,6 +9,7 @@
           :description="t('news.description')"
         />
 
+        <span id="markuxt-listing-top" class="listing-top" tabindex="-1" />
         <div class="news-list" v-if="safeNewsItems.length > 0">
           <NewsCard
             v-for="item in safeNewsItems"

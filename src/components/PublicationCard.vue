@@ -1,15 +1,16 @@
 <template>
   <article class="publication-card">
+    <div class="publication-card__meta">
+      <span class="publication-card__year">{{ publication.year }}</span>
+      <span v-if="publication.venue" class="badge badge-accent">{{ publication.venue }}</span>
+    </div>
+    <!-- the screenshot sits between the meta line and the title -->
     <div class="publication-card__screenshot" v-if="screenshotUrl">
       <ProgressiveImage
         :src="screenshotUrl"
         :alt="publication.title"
         :bordered="false"
       />
-    </div>
-    <div class="publication-card__meta">
-      <span class="publication-card__year">{{ publication.year }}</span>
-      <span v-if="publication.venue" class="badge badge-accent">{{ publication.venue }}</span>
     </div>
     <h3 class="publication-card__title">
       <!-- If there's a detail page (_path), link to it; otherwise show plain title or DOI link -->
