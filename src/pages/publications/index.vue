@@ -10,6 +10,7 @@
         />
 
         <!-- Publications List Grouped by Year -->
+        <span id="markuxt-listing-top" class="listing-top" tabindex="-1" />
         <div class="publications-list" v-if="publicationsByYear.length > 0">
           <div
             v-for="yearGroup in publicationsByYear"

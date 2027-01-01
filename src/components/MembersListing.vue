@@ -14,6 +14,8 @@
       </NuxtLink>
     </div>
 
+    <span id="markuxt-listing-top" class="listing-top" tabindex="-1" />
+
     <!-- Role sub-sections (category opted in via `groupByRole: true`) -->
     <template v-if="roleGroups.length > 0">
       <section

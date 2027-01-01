@@ -1,6 +1,5 @@
 <template>
   <nav v-if="totalPages > 1" class="pagination" :aria-label="label('pagination.ariaLabel', 'Pagination')">
-    <span id="markuxt-listing-top" class="pagination__anchor" tabindex="-1" />
     <button
       type="button"
       class="pagination__nav"
@@ -105,14 +104,6 @@ const entries = computed<(number | null)[]>(() => {
   font-family: var(--font-body);
 }
 
-.pagination__anchor {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
 .pagination__pages {
   display: flex;
   align-items: center;
@@ -122,7 +113,22 @@ const entries = computed<(number | null)[]>(() => {
   padding: 0;
 }
 
+/* The global prose-list rules (`li` indent, the blue `ul > li::before` bullet)
+   must not reach the page buttons. */
+.pagination__pages > li {
+  position: static;
+  margin-bottom: 0;
+  padding-left: 0;
+}
+
+.pagination__pages > li::before {
+  content: none !important;
+}
+
 .pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font: inherit;
   font-size: 0.9375rem;
   line-height: 1;
@@ -135,6 +141,11 @@ const entries = computed<(number | null)[]>(() => {
   color: var(--color-text);
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* breathing room between the ‹ › arrows and the label */
+.pagination__nav {
+  gap: 0.45em;
 }
 
 .pagination button:hover:not(:disabled) {
